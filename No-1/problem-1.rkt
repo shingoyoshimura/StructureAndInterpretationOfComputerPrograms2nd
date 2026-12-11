@@ -1,0 +1,71 @@
+#lang racket
+
+;; Problem 1.1
+10  ; => 10
+
+(+ 5 3 4)  ; => 12
+
+(- 9 1)  ; => 8
+
+(/ 6 2)  ; => 3
+
+(+ (* 2 4) (- 4 6))  ; => 6
+
+(define a 3)
+
+(define b (+ a 1))
+
+(+ a b (* a b))  ; => 19
+
+(= a b)  ; => #f
+
+(if (and (> b a) (< b (* a b)))
+    b
+    a)  ; => 4
+
+(cond 
+  [(= a 4) 6]
+  [(= b 4) (+ 6 7 a)]
+  [else 25])  ; => 16
+
+(+ 2 (if (> b a) b a))  ; => 6
+
+(* (cond 
+     [(> a b) a]
+     [(< a b) b]
+     [else -1])
+   (+ a 1))  ; => 16
+
+;; Problem 1.2
+(/ (+ 5 4 (- 2 (- 3 (+ 6 (/ 4 2))))) 
+    (* 3 (- 6 2) (- 2 7)))  ; => -4/15
+
+;; Problem 1.3
+(define (square x) (* x x))
+(define (sum-of-squares x y) (+ (square x) (square y)))
+(define (f x y z)
+    (cond [(and (> x z) (> y z)) (sum-of-squares x y)]
+          [(and (> x y) (> z y)) (sum-of-squares x z)]
+          [else (sum-of-squares y z)]))
+
+(f 1 2 3)  ; => 13
+(f 6 5 4)  ; => 61
+(f 2 2 2)  ; => 8
+
+(define (g x y z)
+    (cond [(= x (min x y z)) (sum-of-squares y z)]
+          [(= y (min x y z)) (sum-of-squares x z)]
+          [else (sum-of-squares x y)]))
+
+(g 1 2 3)  ; => 13
+(g 6 5 4)  ; => 61
+(g 2 2 2)  ; => 8
+
+;; Problem 1.4
+(define (a-plus-abs-b a b)
+  ((if (> b 0) + -) a b))
+
+(a-plus-abs-b 2 3) 
+; a => 2, b => 3,
+; ((if (> 3 0) + -) 2 3) => (> 3 0) estas vera, do ni uzas +
+; (+ 2 3) => 5
