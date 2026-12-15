@@ -1,6 +1,6 @@
 #lang racket
 
-;; Problem 1.1
+;; Ekzerco 1.1
 10  ; => 10
 
 (+ 5 3 4)  ; => 12
@@ -36,32 +36,32 @@
      [else -1])
    (+ a 1))  ; => 16
 
-;; Problem 1.2
+;; Ekzerco 1.2
 (/ (+ 5 4 (- 2 (- 3 (+ 6 (/ 4 2))))) 
     (* 3 (- 6 2) (- 2 7)))  ; => -4/15
 
-;; Problem 1.3
-(define (square x) (* x x))
-(define (sum-of-squares x y) (+ (square x) (square y)))
-(define (f x y z)
-    (cond [(and (> x z) (> y z)) (sum-of-squares x y)]
-          [(and (> x y) (> z y)) (sum-of-squares x z)]
-          [else (sum-of-squares y z)]))
+;; Ekzerco 1.3
+(define (kvadrati x) (* x x))
+(define (sumigi-kvadratojn x y) (+ (kvadrati x) (kvadrati y)))
+(define (kalkuri-1_3 x y z)
+    (cond [(and (> x z) (> y z)) (sumigi-kvadratojn x y)]
+          [(and (> x y) (> z y)) (sumigi-kvadratojn x z)]
+          [else (sumigi-kvadratojn y z)]))
 
-(f 1 2 3)  ; => 13
-(f 6 5 4)  ; => 61
-(f 2 2 2)  ; => 8
+(kalkuri-1_3 1 2 3)  ; => 13
+(kalkuri-1_3 6 5 4)  ; => 61
+(kalkuri-1_3 2 2 2)  ; => 8
 
-(define (g x y z)
-    (cond [(= x (min x y z)) (sum-of-squares y z)]
-          [(= y (min x y z)) (sum-of-squares x z)]
-          [else (sum-of-squares x y)]))
+(define (kalkuri-1_3-alternativa x y z)
+    (cond [(= x (min x y z)) (sumigi-kvadratojn y z)]
+          [(= y (min x y z)) (sumigi-kvadratojn x z)]
+          [else (sumigi-kvadratojn x y)]))
 
-(g 1 2 3)  ; => 13
-(g 6 5 4)  ; => 61
-(g 2 2 2)  ; => 8
+(kalkuri-1_3-alternativa 1 2 3)  ; => 13
+(kalkuri-1_3-alternativa 6 5 4)  ; => 61
+(kalkuri-1_3-alternativa 2 2 2)  ; => 8
 
-;; Problem 1.4
+;; Ekzerco 1.4
 (define (a-plus-abs-b a b)
   ((if (> b 0) + -) a b))
 
@@ -69,3 +69,66 @@
 ; a => 2, b => 3,
 ; ((if (> 3 0) + -) 2 3) => (> 3 0) estas vera, do ni uzas +
 ; (+ 2 3) => 5
+
+;; Ekzerco 1.9
+(define (inc x) (+ x 1))
+(define (dec x) (- x 1))
+
+; Rekursia procezo
+(define (plus-recursive a b)
+  (if (= a 0)
+      b
+      (inc (plus-recursive (dec a) b))))
+(plus-recursive 4 5)
+;; a => 4, b => 5
+;; (inc (plus-recursive (dec 4) 5))
+;; (inc (inc (plus-recursive (dec 3) 5)))
+;; (inc (inc (inc (plus-recursive (dec 2) 5))))
+;; (inc (inc (inc (inc (plus-recursive (dec 1) 5)))))
+;; (inc (inc (inc (inc (plus-recursive 0 5)))))
+;; (inc (inc (inc (inc 5))))
+;; (inc (inc (inc 6)))
+;; (inc (inc 7))
+;; (inc 8)
+;; 9
+
+; Iteracia procezo
+(define (plus-iterative a b)
+  (if (= a 0)
+      b
+      (plus-iterative (dec a) (inc b))))
+(plus-iterative 4 5)
+;; a => 4, b => 5
+;; (plus-iterative (dec 4) (inc 5))
+;; (plus-iterative 3 6)
+;; (plus-iterative (dec 3) (inc 6))
+;; (plus-iterative 2 7)
+;; (plus-iterative (dec 2) (inc 7))
+;; (plus-iterative 1 8)
+;; (plus-iterative (dec 1) (inc 8))
+;; (plus-iterative 0 9)
+;; 9
+
+;; Ekzerco 1.11
+; n < 3 => n
+; n >= 3 => f(n-1) + 2*f(n-2) + 3*f(n-3)
+;
+; rekursia procezo
+(define (kalkuri-rekursie-1_11 n)
+  (cond [(< n 3) n]
+        [else (+ (kalkuri-rekursie-1_11 (- n 1))
+                 (* 2 (kalkuri-rekursie-1_11 (- n 2)))
+                 (* 3 (kalkuri-rekursie-1_11 (- n 3))))]))
+(kalkuri-rekursie-1_11 5)
+
+; iteracia procezo
+(define (kalkuri-iteracie-1_11 n)
+  (define (f-iter a b c count)
+    (cond ((< n 3) n)
+          ((<= count 0) a)
+          (else (f-iter (+ a (* 2 b) (* 3 c))
+                        a
+                        b
+                        (- count 1)))))
+  (f-iter 2 1 0 (- n 2)))
+(kalkuri-iteracie-1_11 5)
