@@ -43,23 +43,23 @@
 ;; Ekzerco 1.3
 (define (kvadrati x) (* x x))
 (define (sumigi-kvadratojn x y) (+ (kvadrati x) (kvadrati y)))
-(define (kalkuri-1_3 x y z)
+(define (kalkuli-1_3 x y z)
     (cond [(and (> x z) (> y z)) (sumigi-kvadratojn x y)]
           [(and (> x y) (> z y)) (sumigi-kvadratojn x z)]
           [else (sumigi-kvadratojn y z)]))
 
-(kalkuri-1_3 1 2 3)  ; => 13
-(kalkuri-1_3 6 5 4)  ; => 61
-(kalkuri-1_3 2 2 2)  ; => 8
+(kalkuli-1_3 1 2 3)  ; => 13
+(kalkuli-1_3 6 5 4)  ; => 61
+(kalkuli-1_3 2 2 2)  ; => 8
 
-(define (kalkuri-1_3-alternativa x y z)
+(define (kalkuli-1_3-alternativa x y z)
     (cond [(= x (min x y z)) (sumigi-kvadratojn y z)]
           [(= y (min x y z)) (sumigi-kvadratojn x z)]
           [else (sumigi-kvadratojn x y)]))
 
-(kalkuri-1_3-alternativa 1 2 3)  ; => 13
-(kalkuri-1_3-alternativa 6 5 4)  ; => 61
-(kalkuri-1_3-alternativa 2 2 2)  ; => 8
+(kalkuli-1_3-alternativa 1 2 3)  ; => 13
+(kalkuli-1_3-alternativa 6 5 4)  ; => 61
+(kalkuli-1_3-alternativa 2 2 2)  ; => 8
 
 ;; Ekzerco 1.4
 (define (a-plus-abs-b a b)
@@ -114,15 +114,15 @@
 ; n >= 3 => f(n-1) + 2*f(n-2) + 3*f(n-3)
 ;
 ; rekursia procezo
-(define (kalkuri-rekursie-1_11 n)
+(define (kalkuli-rekursie-1_11 n)
   (cond [(< n 3) n]
-        [else (+ (kalkuri-rekursie-1_11 (- n 1))
-                 (* 2 (kalkuri-rekursie-1_11 (- n 2)))
-                 (* 3 (kalkuri-rekursie-1_11 (- n 3))))]))
-(kalkuri-rekursie-1_11 5)
+        [else (+ (kalkuli-rekursie-1_11 (- n 1))
+                 (* 2 (kalkuli-rekursie-1_11 (- n 2)))
+                 (* 3 (kalkuli-rekursie-1_11 (- n 3))))]))
+(kalkuli-rekursie-1_11 5)
 
 ; iteracia procezo
-(define (kalkuri-iteracie-1_11 n)
+(define (kalkuli-iteracie-1_11 n)
   (define (f-iter a b c count)
     (cond ((< n 3) n)
           ((<= count 0) a)
@@ -131,4 +131,17 @@
                         b
                         (- count 1)))))
   (f-iter 2 1 0 (- n 2)))
-(kalkuri-iteracie-1_11 5)
+(kalkuli-iteracie-1_11 5)
+
+;; Ekzerco 1.12
+(define (kalkuli-1_12 n)
+  (when (<= n 0)
+    (error "n devas esti pli granda ol 0"))
+  (define (paskalo linio kolumno)
+    (cond [(= kolumno 1) 1]
+          [(= kolumno linio) 1]
+          [else (+ (paskalo (- linio 1) (- kolumno 1))
+                   (paskalo (- linio 1) kolumno))]))
+  (map paskalo (make-list n n) (range 1 (+ n 1))))
+(map kalkuli-1_12 (range 1 6))  ; => '((1) (1 1) (1 2 1) (1 3 3 1) (1 4 6 4 1))
+(kalkuli-1_12 0)
