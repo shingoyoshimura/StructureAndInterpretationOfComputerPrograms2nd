@@ -1,6 +1,6 @@
 services:
   racket:
-    image: racket/racket:latest
+    image: racket/racket:9.3-full
     working_dir: /work
     volumes:
       - .:/work
