@@ -5,10 +5,20 @@
 ; krei funkcion, kiu realigas "for-each"-buklon.
 
 (define (for-each f items)
-  (cond [(null? items) (void)]
-        [else
-         (f (car items))
-         (for-each f (cdr items))]))
+  (unless (null? items)
+    (f (car items))
+    (for-each f (cdr items))))
 
-(for-each (lambda (x) (newline) (display x))
-          (list 57 321 88))
+(module+ test
+  (require rackunit)
+
+  ; Kontroli la ordon de flankefikoj kaj la redonvaloron
+  (define acc '())
+  (define result
+    (for-each (lambda (x) (set! acc (cons x acc)))
+              (list 57 321 88)))
+  (check-equal? (reverse acc) '(57 321 88))
+  (check-equal? result (void))
+
+  ; Malplena listo
+  (check-equal? (for-each (lambda (x) (error "should not run")) '()) (void)))
