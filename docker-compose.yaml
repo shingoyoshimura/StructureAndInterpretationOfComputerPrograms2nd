@@ -6,3 +6,4 @@ services:
       - .:/work
     stdin_open: true
     tty: true
+    restart: unless-stopped
